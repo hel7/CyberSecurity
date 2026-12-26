@@ -115,7 +115,7 @@ Investigate how VPN protocols behave when inspected at the network layer on a ro
 ### Findings
 * **Observed SNI Payload:** Captured repetitive TLS `Client Hello` frames containing a static, non-routable Server Name Indication:
   ```text
-  sni 192.168.50.41 > https://fuck.rkn:23576
+  sni 192.168.50.41 > https://f***.rkn:23576
   ```
 * **Mechanism:** Standard DPI firewalls inspect unencrypted plaintext SNI headers to block restricted domains without decrypting payloads. The observed VPN client spoofed a non-existent, politically-charged SNI string to prevent matching against ISP domain blacklists.
 * **Limitation:** While effective against naive domain-name blocklists, using a static spoofed string creates a deterministic signature that DPI systems can easily add to customized detection rules.
