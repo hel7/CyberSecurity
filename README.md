@@ -46,7 +46,7 @@ Assess whether the home network's WPA2-PSK password is resistant to an offline d
 ### Findings
 * WPA 4-way handshake successfully captured.
 * Dictionary attack against `rockyou.txt` did not recover the password.
-* **Conclusion:** The network's WPA2-PSK password is not present in common breach/wordlist compilations and resists a standard offline dictionary attack.
+* **Conclusion:** The tested WPA2-PSK password was not present in `rockyou.txt` (~14M entries) and resisted this dictionary test (note: resistance to targeted rule-based or larger wordlists is outside the scope of a single-wordlist check).
 
 ### Defensive Takeaway
 WPA2's security against offline attacks depends entirely on password strength, since the handshake itself (not the password) is what is transmitted over the air. A password absent from common wordlists is the single biggest defense against this attack class.
@@ -72,9 +72,9 @@ Demonstrate what is (and isn't) visible to someone monitoring traffic on an open
    * `Statistics → Protocol Hierarchy / Conversations` — traffic volume/destination breakdown.
 
 ### Findings
-* **Visible without decryption:** DNS queries, TLS SNI (destination hostnames), traffic volume, and timing for every connection — revealing communication patterns even though the Wi-Fi network was unencrypted.
+* **Visible without decryption (within this test setup):** Plaintext DNS queries (UDP/53), unencrypted TLS SNI hostnames in standard `Client Hello` frames, traffic volume, and timing — revealing communication patterns on an unencrypted Wi-Fi network. *(Modern clients using Encrypted Client Hello (ECH) or DoH/DoT limit this metadata visibility.)*
 * **Not visible:** Any actual application payload (page content, credentials, iCloud sync data, messages) due to end-to-end TLS encryption.
-* No plaintext HTTP traffic was observed during standard operation.
+* No plaintext HTTP traffic was observed during standard background browsing (controlled HTTP test traffic is examined separately in Part 3).
 
 ### Defensive Takeaway
 An open Wi-Fi network exposes metadata (destination domains, traffic timing/volume), but not payload content when TLS is in use. To protect metadata on public/untrusted networks, end users must encapsulate traffic within an encrypted VPN tunnel.
